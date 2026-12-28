@@ -66,6 +66,6 @@ const cover='assets/portfolio-4.jpg';function filter(f){$('cards').innerHTML=pro
 for(let f of ['All','Mechanical','Aerospace','Software']){let b=document.createElement('button');b.textContent=f;b.onclick=()=>filter(f);$('filters').append(b)}filter('All')
 function route(){let h=location.hash.slice(1),i=projects.findIndex(p=>p[0]===h);$('cv').hidden=h!=='resume';$('landing').hidden=i>=0||h==='resume';$('detail').hidden=i<0
 if(i>=0){let [id,t,c,tools,d,a,b,r]=projects[i];$('detail').innerHTML='<a href="#work">← Selected projects</a><h2>'+t+'</h2><small>'+tools+'</small><p>'+d+'</p>'+(cases[id]|| (id==='pinion'?gearStory:id==='mars'?mars:id==='apollo'?story:'<div class="art">'+art(i)+'</div><small>Concept illustration</small><h3>Challenge</h3><p>'+a+'</p><h3>My contribution</h3><p>'+b+'</p><h3>Outcome</h3><p>'+r+'</p>'))+'<a class="cta" href="#'+projects[(i+1)%6][0]+'">Next project →</a>'}
-if(h==='pinion')$('detail').innerHTML+='<details><summary>Interactive pinion study · illustrative geometry</summary><figure id="study">'+art(0,true)+'</figure><button class="outline" onclick="this.textContent=document.getElementById(&quot;study&quot;).classList.toggle(&quot;split&quot;)?&quot;Reassemble&quot;:&quot;Explode assembly&quot;">Explode assembly</button></details>';if(i>=0||!$(h)||h==='home')window.scrollTo({top:0,behavior:'instant'});else $(h).scrollIntoView()}
+if(i>=0||!$(h)||h==='home')window.scrollTo({top:0,behavior:'instant'});else $(h).scrollIntoView()}
 onhashchange=route;route()
 </script></html>
